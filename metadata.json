@@ -1,0 +1,6 @@
+{
+  "name": "Cloud Usage and Cost Analyzer Using SQL",
+  "description": "Interactive SQL-driven cloud cost monitoring dashboard with Chart.js visualizations, service and date-wise expenditure analytics, low-utilization (<20%) detection, one-click downsizing simulation, full resource CRUD, and exportable SQL scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

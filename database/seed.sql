@@ -1,0 +1,80 @@
+-- ============================================================================
+-- Cloud Usage and Cost Analyzer Using SQL
+-- Sample Dataset: Growing SaaS Workload ($22K-$25K Monthly Cloud Spend)
+-- 5 Cloud Services · 18 Cloud Resources · 45 Billing Records
+-- ============================================================================
+
+INSERT INTO Cloud_Services (service_id, service_name, category_code, unit_rate_usd, description) VALUES
+(1, 'Compute',          'CMP', 0.1450, 'Container clusters, serverless workers, and auto-scaling API pools'),
+(2, 'Storage',          'STR', 0.0230, 'Object buckets, block volumes, backup snapshots, and cold archives'),
+(3, 'Database',         'DBS', 0.2850, 'Managed relational clusters, read replicas, and Redis caches'),
+(4, 'Networking',       'NET', 0.0850, 'Load balancers, NAT gateways, CDN egress, and VPC peering'),
+(5, 'Virtual Machines', 'VMS', 0.3400, 'Dedicated compute VMs, staging fleets, and ML batch workers');
+
+INSERT INTO Cloud_Resources (resource_id, resource_code, service_id, resource_name, region, instance_tier, usage_hours, utilization_pct, monthly_cost, status) VALUES
+(1,  'cmp-prod-k8s-01',   1, 'Production EKS Cluster',      'us-east-1', 'c6i.4xlarge',      720.0, 74.5, 2480.00, 'Active'),
+(2,  'cmp-prod-worker-02',1, 'Async Job Worker Pool',       'us-east-1', 'c6i.2xlarge',      690.0, 62.0, 1420.00, 'Active'),
+(3,  'cmp-stg-api-03',    1, 'Staging API Auto-Scaler',     'us-west-2', 'c6i.2xlarge',      720.0, 14.2, 1180.00, 'Underutilized'),
+(4,  'cmp-dev-cron-04',   1, 'Dev Scheduled Runner',        'eu-west-1', 'c6i.xlarge',       540.0,  9.5,  640.00, 'Underutilized'),
+(5,  'str-prod-s3-01',    2, 'Customer Media Lake',         'us-east-1', 'Standard-MultiAZ', 720.0, 81.0, 1340.00, 'Active'),
+(6,  'str-bak-snap-02',   2, 'Legacy Snapshot Vault',       'us-east-1', 'Provisioned-IOPS', 720.0, 12.8,  920.00, 'Underutilized'),
+(7,  'str-analytics-03',  2, 'Clickstream Parquet Store',   'us-west-2', 'Standard-IA',      720.0, 68.4,  680.00, 'Active'),
+(8,  'db-prod-pg-01',     3, 'Primary SaaS PostgreSQL',     'us-east-1', 'db.r6g.4xlarge',   720.0, 78.2, 3150.00, 'Active'),
+(9,  'db-prod-rr-02',     3, 'Reporting Read Replica',      'us-east-1', 'db.r6g.2xlarge',   720.0, 44.6, 1680.00, 'Active'),
+(10, 'db-stg-pg-03',      3, 'Staging Analytics Database',  'us-west-2', 'db.r6g.2xlarge',   720.0, 11.4, 1490.00, 'Underutilized'),
+(11, 'db-cache-redis-04', 3, 'Session & Rate-Limit Cache',  'us-east-1', 'cache.r6g.large',  720.0, 66.8,  710.00, 'Active'),
+(12, 'net-prod-cdn-01',   4, 'Global Edge CDN Egress',      'global',    'Edge-Tier-2',      720.0, 84.0, 1290.00, 'Active'),
+(13, 'net-prod-nat-02',   4, 'Multi-AZ NAT Gateway',        'us-east-1', 'HA-Gateway',       720.0, 58.5,  760.00, 'Active'),
+(14, 'net-qa-alb-03',     4, 'Unused QA Load Balancer',     'eu-west-1', 'Dedicated-ALB',    720.0,  7.2,  430.00, 'Underutilized'),
+(15, 'vm-prod-gpu-01',    5, 'Inference Batch Node A',      'us-east-1', 'g5.4xlarge',       640.0, 71.0, 2640.00, 'Active'),
+(16, 'vm-prod-core-02',   5, 'Legacy Monolith Host',        'us-east-1', 'm6i.4xlarge',      720.0, 53.4, 1790.00, 'Active'),
+(17, 'vm-stg-ml-03',      5, 'Idle ML Sandbox VM',          'us-west-2', 'g5.2xlarge',       720.0,  8.6, 1580.00, 'Underutilized'),
+(18, 'vm-dr-standby-04',  5, 'Warm DR Standby Node',        'eu-central-1','m6i.2xlarge',    720.0, 16.5,  890.00, 'Underutilized');
+
+-- 45 Dated Billing Records across 45-60 day window
+INSERT INTO Cloud_Billing (resource_id, service_id, billing_date, usage_hours, cost_amount) VALUES
+(1,  1, '2026-10-18', 240.0, 825.00),
+(8,  3, '2026-10-19', 240.0, 1050.00),
+(15, 5, '2026-10-20', 210.0, 880.00),
+(5,  2, '2026-10-22', 240.0, 445.00),
+(12, 4, '2026-10-24', 240.0, 430.00),
+(3,  1, '2026-10-25', 240.0, 395.00),
+(10, 3, '2026-10-27', 240.0, 495.00),
+(17, 5, '2026-10-28', 240.0, 525.00),
+(16, 5, '2026-10-30', 240.0, 595.00),
+(2,  1, '2026-11-01', 230.0, 475.00),
+(9,  3, '2026-11-02', 240.0, 560.00),
+(6,  2, '2026-11-04', 240.0, 310.00),
+(13, 4, '2026-11-05', 240.0, 255.00),
+(18, 5, '2026-11-07', 240.0, 295.00),
+(1,  1, '2026-11-08', 240.0, 830.00),
+(8,  3, '2026-11-09', 240.0, 1055.00),
+(15, 5, '2026-11-11', 215.0, 890.00),
+(7,  2, '2026-11-12', 240.0, 225.00),
+(11, 3, '2026-11-14', 240.0, 235.00),
+(4,  1, '2026-11-15', 180.0, 215.00),
+(14, 4, '2026-11-16', 240.0, 145.00),
+(5,  2, '2026-11-18', 240.0, 450.00),
+(12, 4, '2026-11-19', 240.0, 435.00),
+(16, 5, '2026-11-21', 240.0, 600.00),
+(3,  1, '2026-11-22', 240.0, 390.00),
+(10, 3, '2026-11-23', 240.0, 500.00),
+(17, 5, '2026-11-25', 240.0, 530.00),
+(2,  1, '2026-11-26', 230.0, 470.00),
+(9,  3, '2026-11-27', 240.0, 565.00),
+(6,  2, '2026-11-28', 240.0, 305.00),
+(13, 4, '2026-11-29', 240.0, 250.00),
+(18, 5, '2026-11-30', 240.0, 300.00),
+(1,  1, '2026-12-01', 240.0, 825.00),
+(8,  3, '2026-12-02', 240.0, 1045.00),
+(15, 5, '2026-12-03', 215.0, 870.00),
+(7,  2, '2026-12-04', 240.0, 230.00),
+(11, 3, '2026-12-05', 240.0, 240.00),
+(4,  1, '2026-12-05', 180.0, 210.00),
+(14, 4, '2026-12-06', 240.0, 140.00),
+(5,  2, '2026-12-06', 240.0, 445.00),
+(12, 4, '2026-12-07', 240.0, 425.00),
+(16, 5, '2026-12-07', 240.0, 595.00),
+(3,  1, '2026-12-08', 240.0, 395.00),
+(10, 3, '2026-12-09', 240.0, 495.00),
+(17, 5, '2026-12-09', 240.0, 525.00);
